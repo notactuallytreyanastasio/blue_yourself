@@ -11,11 +11,11 @@ struct FeedView: View {
                 case .loading:
                     ProgressView("Loading...")
 
-                case .loaded(let posts):
-                    if posts.isEmpty {
+                case .loaded:
+                    if viewModel.posts.isEmpty {
                         emptyState
                     } else {
-                        feedList(posts: posts)
+                        feedList
                     }
 
                 case .error(let message):
@@ -31,11 +31,11 @@ struct FeedView: View {
 
     // MARK: - Subviews
 
-    private func feedList(posts: [Post]) -> some View {
+    private var feedList: some View {
         List {
-            ForEach(posts) { post in
+            ForEach($viewModel.posts) { $post in
                 NavigationLink(value: post) {
-                    PostRow(post: post)
+                    PostRow(post: $post)
                 }
             }
 
@@ -103,15 +103,15 @@ struct FeedView: View {
 final class FeedViewModel: ObservableObject {
     enum State {
         case loading
-        case loaded([Post])
+        case loaded
         case error(String)
     }
 
     @Published private(set) var state: State = .loading
+    @Published var posts: [Post] = []
     @Published private(set) var hasMore = true
 
     private var cursor: String?
-    private var posts: [Post] = []
 
     func loadFeed() async {
         state = .loading
@@ -120,7 +120,7 @@ final class FeedViewModel: ObservableObject {
             posts = result.posts
             cursor = result.cursor
             hasMore = result.cursor != nil
-            state = .loaded(posts)
+            state = .loaded
         } catch {
             state = .error(error.localizedDescription)
         }
@@ -134,7 +134,6 @@ final class FeedViewModel: ObservableObject {
             posts.append(contentsOf: result.posts)
             self.cursor = result.cursor
             hasMore = result.cursor != nil
-            state = .loaded(posts)
         } catch {
             // Don't change state on pagination error, just stop loading more
             hasMore = false
@@ -147,7 +146,7 @@ final class FeedViewModel: ObservableObject {
             posts = result.posts
             cursor = result.cursor
             hasMore = result.cursor != nil
-            state = .loaded(posts)
+            state = .loaded
         } catch {
             // Keep existing posts on refresh failure
         }
