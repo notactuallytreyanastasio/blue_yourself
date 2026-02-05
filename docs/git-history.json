@@ -1,5 +1,13 @@
 [
   {
+    "hash": "a2f2277c2ef4a0d0048c679c185473336499ab32",
+    "short_hash": "a2f2277",
+    "author": "=",
+    "date": "2026-02-04T22:07:03-05:00",
+    "message": "Merge branch 'setup/initial-project' - Phase 1 Complete\n\n## Summary\n- Xcode project with iOS companion + watchOS app\n- ATProtoKit 0.32.5 integrated via SPM\n- Full project structure per MVP.md spec\n- 16 tests passing (TDD foundation)\n- 44 deciduous nodes tracking all decisions\n\n## Files Added\n- docs/design/MVP.md - Master design document\n- BlueYourself/ - iOS companion app\n- BlueYourselfWatch/ - watchOS app\n- Shared/ - Shared models and services\n- *Tests/ - Test targets\n\n## Next: Phase 2 (feature/oauth-auth)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 0
+  },
+  {
     "hash": "7d1436fe45521b79eeb3d74a4cf2dc564f2af1e1",
     "short_hash": "7d1436f",
     "author": "=",
