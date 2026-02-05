@@ -263,6 +263,182 @@
       "created_at": "2026-02-04T22:01:03.101007-05:00",
       "updated_at": "2026-02-04T22:01:03.101007-05:00",
       "metadata_json": "{\"branch\":\"setup/initial-project\",\"commit\":\"3d654d7\",\"confidence\":95}"
+    },
+    {
+      "id": 25,
+      "change_id": "b0e66a74-640c-4545-8846-bda70670c745",
+      "node_type": "action",
+      "title": "Created iOS companion app structure: BlueYourselfApp.swift, OAuthManager.swift, Info.plist, Assets",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:02:49.973692-05:00",
+      "updated_at": "2026-02-04T22:02:49.973692-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":90,\"files\":[\"BlueYourself/App/BlueYourselfApp.swift\",\"BlueYourself/Auth/OAuthManager.swift\"]}"
+    },
+    {
+      "id": 26,
+      "change_id": "9d347def-1c0b-47f0-be94-08a3b84a1634",
+      "node_type": "action",
+      "title": "Created watchOS app structure: BlueYourselfWatchApp.swift, FeedView, PostRow, PostDetailView, ProfileCardView",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:02:51.374687-05:00",
+      "updated_at": "2026-02-04T22:02:51.374687-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":90,\"files\":[\"BlueYourselfWatch/App/BlueYourselfWatchApp.swift\",\"BlueYourselfWatch/Views/FeedView.swift\",\"BlueYourselfWatch/Views/PostRow.swift\"]}"
+    },
+    {
+      "id": 27,
+      "change_id": "62feafa6-a3f0-4f0f-954c-2a9ebd84e7b0",
+      "node_type": "action",
+      "title": "Created shared models: Post.swift with PostView structure, Author, ViewerState, Embed types",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:02:52.117216-05:00",
+      "updated_at": "2026-02-04T22:02:52.117216-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":90,\"files\":[\"Shared/Models/Post.swift\"]}"
+    },
+    {
+      "id": 28,
+      "change_id": "a9376637-97bf-4219-b00f-bb478ea1aa87",
+      "node_type": "action",
+      "title": "Created AuthSyncManager for iOS-watchOS token synchronization via WatchConnectivity",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:02:53.491670-05:00",
+      "updated_at": "2026-02-04T22:02:53.491670-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":90,\"files\":[\"Shared/Services/AuthSyncManager.swift\"]}"
+    },
+    {
+      "id": 29,
+      "change_id": "77fed678-b2c8-4187-9da3-0da739b4d2f4",
+      "node_type": "action",
+      "title": "Created TimelineService with mock data for feed fetching",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:02:54.140466-05:00",
+      "updated_at": "2026-02-04T22:02:54.140466-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":85,\"files\":[\"BlueYourselfWatch/Services/TimelineService.swift\"]}"
+    },
+    {
+      "id": 30,
+      "change_id": "79ab93a8-812c-4264-b473-65a1891fe9a1",
+      "node_type": "action",
+      "title": "Created test files: OAuthManagerTests, PostModelTests, TimelineServiceTests following TDD",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:02:59.068620-05:00",
+      "updated_at": "2026-02-04T22:02:59.068620-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":90,\"files\":[\"BlueYourselfTests/OAuthManagerTests.swift\",\"SharedTests/PostModelTests.swift\",\"BlueYourselfWatchTests/TimelineServiceTests.swift\"]}"
+    },
+    {
+      "id": 31,
+      "change_id": "39cc1748-cecf-45b4-adff-a0f72902f124",
+      "node_type": "action",
+      "title": "Created project.yml for xcodegen and generated BlueYourself.xcodeproj",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:00.776616-05:00",
+      "updated_at": "2026-02-04T22:03:00.776616-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95,\"files\":[\"project.yml\",\"BlueYourself.xcodeproj\"]}"
+    },
+    {
+      "id": 32,
+      "change_id": "26297836-ba61-4d00-a3c0-4375afebc9f7",
+      "node_type": "outcome",
+      "title": "ATProtoKit 0.32.5 and swift-log 1.9.1 resolved via SPM",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:01.702248-05:00",
+      "updated_at": "2026-02-04T22:03:01.702248-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95}"
+    },
+    {
+      "id": 33,
+      "change_id": "98267003-ba87-421e-9891-1a7bce05f9d7",
+      "node_type": "observation",
+      "title": "xcodegen available at /opt/homebrew/bin/xcodegen - using for project generation instead of manual xcodeproj creation",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:07.318206-05:00",
+      "updated_at": "2026-02-04T22:03:07.318206-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95}"
+    },
+    {
+      "id": 34,
+      "change_id": "fc4b5af4-7f59-4f1c-b072-c94cbcce6e9e",
+      "node_type": "observation",
+      "title": "Post model uses indirect enum for Embed to handle recursive types (EmbedRecordWithMedia contains Embed)",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:08.199083-05:00",
+      "updated_at": "2026-02-04T22:03:08.199083-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":90}"
+    },
+    {
+      "id": 35,
+      "change_id": "53a4b5ae-3d50-4dd5-82b9-4c5dd57e59e2",
+      "node_type": "observation",
+      "title": "Using actor for TimelineService to ensure thread-safe cache access",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:09.115777-05:00",
+      "updated_at": "2026-02-04T22:03:09.115777-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":90}"
+    },
+    {
+      "id": 36,
+      "change_id": "5c6d84ef-336d-408d-a8b8-bbbfda43f97d",
+      "node_type": "observation",
+      "title": "Sky blue color #87CEEB = RGB(0.529, 0.808, 0.922) used for AccentColor in both iOS and watchOS assets",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:10.585083-05:00",
+      "updated_at": "2026-02-04T22:03:10.585083-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95}"
+    },
+    {
+      "id": 37,
+      "change_id": "57bf0432-00f3-4e7a-8ff4-8eb95756e6ed",
+      "node_type": "observation",
+      "title": "WatchConnectivity uses both transferUserInfo (guaranteed) and sendMessage (immediate) for auth sync reliability",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:12.426623-05:00",
+      "updated_at": "2026-02-04T22:03:12.426623-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":90}"
+    },
+    {
+      "id": 38,
+      "change_id": "62546d3d-6f10-496e-b2de-a7f1579ac0f3",
+      "node_type": "decision",
+      "title": "UI Framework Choice for watchOS feed",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:17.048233-05:00",
+      "updated_at": "2026-02-04T22:03:17.048233-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95}"
+    },
+    {
+      "id": 39,
+      "change_id": "7f9d2a00-8a0e-49c3-b3cf-7826f0f469fc",
+      "node_type": "option",
+      "title": "SwiftUI List with .carousel listStyle for smooth scrolling on watch",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:18.040834-05:00",
+      "updated_at": "2026-02-04T22:03:18.040834-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95}"
+    },
+    {
+      "id": 40,
+      "change_id": "0fcd5246-f36c-405f-93f4-052b553db6ca",
+      "node_type": "outcome",
+      "title": "Selected SwiftUI carousel list - native watch UX, easy pagination",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:03:18.870536-05:00",
+      "updated_at": "2026-02-04T22:03:18.870536-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95}"
     }
   ],
   "edges": [
@@ -628,6 +804,193 @@
       "weight": 1.0,
       "rationale": "Action completed",
       "created_at": "2026-02-04T22:01:03.820060-05:00"
+    },
+    {
+      "id": 34,
+      "from_node_id": 12,
+      "to_node_id": 25,
+      "from_change_id": "3ec9ffbe-5a40-4749-87fb-c7f683378e36",
+      "to_change_id": "b0e66a74-640c-4545-8846-bda70670c745",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "iOS app creation",
+      "created_at": "2026-02-04T22:03:24.111914-05:00"
+    },
+    {
+      "id": 35,
+      "from_node_id": 12,
+      "to_node_id": 26,
+      "from_change_id": "3ec9ffbe-5a40-4749-87fb-c7f683378e36",
+      "to_change_id": "9d347def-1c0b-47f0-be94-08a3b84a1634",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "watchOS app creation",
+      "created_at": "2026-02-04T22:03:24.117327-05:00"
+    },
+    {
+      "id": 36,
+      "from_node_id": 12,
+      "to_node_id": 27,
+      "from_change_id": "3ec9ffbe-5a40-4749-87fb-c7f683378e36",
+      "to_change_id": "62feafa6-a3f0-4f0f-954c-2a9ebd84e7b0",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Shared models creation",
+      "created_at": "2026-02-04T22:03:24.122548-05:00"
+    },
+    {
+      "id": 37,
+      "from_node_id": 12,
+      "to_node_id": 28,
+      "from_change_id": "3ec9ffbe-5a40-4749-87fb-c7f683378e36",
+      "to_change_id": "a9376637-97bf-4219-b00f-bb478ea1aa87",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Auth sync setup",
+      "created_at": "2026-02-04T22:03:24.127359-05:00"
+    },
+    {
+      "id": 38,
+      "from_node_id": 12,
+      "to_node_id": 29,
+      "from_change_id": "3ec9ffbe-5a40-4749-87fb-c7f683378e36",
+      "to_change_id": "77fed678-b2c8-4187-9da3-0da739b4d2f4",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Timeline service creation",
+      "created_at": "2026-02-04T22:03:24.132255-05:00"
+    },
+    {
+      "id": 39,
+      "from_node_id": 12,
+      "to_node_id": 30,
+      "from_change_id": "3ec9ffbe-5a40-4749-87fb-c7f683378e36",
+      "to_change_id": "79ab93a8-812c-4264-b473-65a1891fe9a1",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Test infrastructure",
+      "created_at": "2026-02-04T22:03:24.137452-05:00"
+    },
+    {
+      "id": 40,
+      "from_node_id": 12,
+      "to_node_id": 31,
+      "from_change_id": "3ec9ffbe-5a40-4749-87fb-c7f683378e36",
+      "to_change_id": "39cc1748-cecf-45b4-adff-a0f72902f124",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Project generation",
+      "created_at": "2026-02-04T22:03:24.142841-05:00"
+    },
+    {
+      "id": 41,
+      "from_node_id": 31,
+      "to_node_id": 32,
+      "from_change_id": "39cc1748-cecf-45b4-adff-a0f72902f124",
+      "to_change_id": "26297836-ba61-4d00-a3c0-4375afebc9f7",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Dependencies resolved",
+      "created_at": "2026-02-04T22:03:29.372074-05:00"
+    },
+    {
+      "id": 42,
+      "from_node_id": 31,
+      "to_node_id": 33,
+      "from_change_id": "39cc1748-cecf-45b4-adff-a0f72902f124",
+      "to_change_id": "98267003-ba87-421e-9891-1a7bce05f9d7",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Tool choice",
+      "created_at": "2026-02-04T22:03:29.376892-05:00"
+    },
+    {
+      "id": 43,
+      "from_node_id": 27,
+      "to_node_id": 34,
+      "from_change_id": "62feafa6-a3f0-4f0f-954c-2a9ebd84e7b0",
+      "to_change_id": "fc4b5af4-7f59-4f1c-b072-c94cbcce6e9e",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Implementation detail",
+      "created_at": "2026-02-04T22:03:29.382188-05:00"
+    },
+    {
+      "id": 44,
+      "from_node_id": 29,
+      "to_node_id": 35,
+      "from_change_id": "77fed678-b2c8-4187-9da3-0da739b4d2f4",
+      "to_change_id": "53a4b5ae-3d50-4dd5-82b9-4c5dd57e59e2",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Concurrency strategy",
+      "created_at": "2026-02-04T22:03:29.387658-05:00"
+    },
+    {
+      "id": 45,
+      "from_node_id": 1,
+      "to_node_id": 36,
+      "from_change_id": "2ef9b39d-81b6-48f6-8524-2c48ad04931c",
+      "to_change_id": "5c6d84ef-336d-408d-a8b8-bbbfda43f97d",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Branding implementation",
+      "created_at": "2026-02-04T22:03:29.393026-05:00"
+    },
+    {
+      "id": 46,
+      "from_node_id": 28,
+      "to_node_id": 37,
+      "from_change_id": "a9376637-97bf-4219-b00f-bb478ea1aa87",
+      "to_change_id": "57bf0432-00f3-4e7a-8ff4-8eb95756e6ed",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Sync strategy",
+      "created_at": "2026-02-04T22:03:29.398809-05:00"
+    },
+    {
+      "id": 47,
+      "from_node_id": 26,
+      "to_node_id": 38,
+      "from_change_id": "9d347def-1c0b-47f0-be94-08a3b84a1634",
+      "to_change_id": "62546d3d-6f10-496e-b2de-a7f1579ac0f3",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "UI design decision",
+      "created_at": "2026-02-04T22:03:34.040141-05:00"
+    },
+    {
+      "id": 48,
+      "from_node_id": 38,
+      "to_node_id": 39,
+      "from_change_id": "62546d3d-6f10-496e-b2de-a7f1579ac0f3",
+      "to_change_id": "7f9d2a00-8a0e-49c3-b3cf-7826f0f469fc",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Option considered",
+      "created_at": "2026-02-04T22:03:34.045574-05:00"
+    },
+    {
+      "id": 49,
+      "from_node_id": 38,
+      "to_node_id": 40,
+      "from_change_id": "62546d3d-6f10-496e-b2de-a7f1579ac0f3",
+      "to_change_id": "0fcd5246-f36c-405f-93f4-052b553db6ca",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Decision resolved",
+      "created_at": "2026-02-04T22:03:34.051345-05:00"
+    },
+    {
+      "id": 50,
+      "from_node_id": 39,
+      "to_node_id": 40,
+      "from_change_id": "7f9d2a00-8a0e-49c3-b3cf-7826f0f469fc",
+      "to_change_id": "0fcd5246-f36c-405f-93f4-052b553db6ca",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Chosen option",
+      "created_at": "2026-02-04T22:03:34.056810-05:00"
     }
   ]
 }
