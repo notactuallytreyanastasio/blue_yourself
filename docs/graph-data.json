@@ -472,6 +472,17 @@
       "created_at": "2026-02-04T22:06:28.253686-05:00",
       "updated_at": "2026-02-04T22:06:28.253686-05:00",
       "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":80}"
+    },
+    {
+      "id": 44,
+      "change_id": "1d96fa54-fe56-4cb2-af44-00bba23b0261",
+      "node_type": "outcome",
+      "title": "Phase 1 Complete: Project setup with 16 tests passing (5 OAuth + 11 Model)",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:06:45.640789-05:00",
+      "updated_at": "2026-02-04T22:06:45.640789-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"commit\":\"7d1436f\",\"confidence\":95}"
     }
   ],
   "edges": [
@@ -1057,6 +1068,17 @@
       "weight": 1.0,
       "rationale": "Test environment limitation",
       "created_at": "2026-02-04T22:06:29.013334-05:00"
+    },
+    {
+      "id": 54,
+      "from_node_id": 12,
+      "to_node_id": 44,
+      "from_change_id": "3ec9ffbe-5a40-4749-87fb-c7f683378e36",
+      "to_change_id": "1d96fa54-fe56-4cb2-af44-00bba23b0261",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Phase 1 goal achieved",
+      "created_at": "2026-02-04T22:06:46.171069-05:00"
     }
   ]
 }
