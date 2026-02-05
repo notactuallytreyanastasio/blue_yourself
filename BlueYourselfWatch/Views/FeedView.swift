@@ -58,9 +58,7 @@ struct FeedView: View {
 
     private var loadingSkeleton: some View {
         List {
-            ForEach(0..<3, id: \.self) { _ in
-                SkeletonPostRow()
-            }
+            SkeletonPostRow()
         }
         .listStyle(.carousel)
     }
@@ -246,47 +244,48 @@ struct SkeletonPostRow: View {
     @State private var isAnimating = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             // Author row skeleton
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 Circle()
                     .fill(Color.gray.opacity(0.3))
-                    .frame(width: 28, height: 28)
+                    .frame(width: 24, height: 24)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 2) {
                     RoundedRectangle(cornerRadius: 2)
                         .fill(Color.gray.opacity(0.3))
-                        .frame(width: 80, height: 10)
+                        .frame(width: 70, height: 9)
 
                     RoundedRectangle(cornerRadius: 2)
                         .fill(Color.gray.opacity(0.2))
-                        .frame(width: 60, height: 8)
+                        .frame(width: 50, height: 7)
                 }
 
                 Spacer()
             }
 
-            // Text skeleton
+            // Text skeleton - more lines for full post display
             VStack(alignment: .leading, spacing: 4) {
-                RoundedRectangle(cornerRadius: 2)
-                    .fill(Color.gray.opacity(0.25))
-                    .frame(height: 10)
-
-                RoundedRectangle(cornerRadius: 2)
-                    .fill(Color.gray.opacity(0.2))
-                    .frame(width: 120, height: 10)
+                ForEach(0..<4, id: \.self) { i in
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(Color.gray.opacity(0.25 - Double(i) * 0.03))
+                        .frame(height: 9)
+                        .frame(maxWidth: i == 3 ? 100 : .infinity)
+                }
             }
+
+            Spacer(minLength: 4)
 
             // Engagement skeleton
             HStack(spacing: 16) {
                 ForEach(0..<3, id: \.self) { _ in
                     RoundedRectangle(cornerRadius: 2)
                         .fill(Color.gray.opacity(0.15))
-                        .frame(width: 24, height: 8)
+                        .frame(width: 20, height: 8)
                 }
+                Spacer()
             }
         }
-        .padding(.vertical, 4)
         .opacity(isAnimating ? 0.6 : 1.0)
         .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: isAnimating)
         .onAppear { isAnimating = true }

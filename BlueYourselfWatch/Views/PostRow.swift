@@ -12,9 +12,9 @@ struct PostRow: View {
     @State private var showingProfileCard = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             // Author row
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 // Avatar (tap for profile card)
                 Button(action: { showingProfileCard = true }) {
                     AsyncImage(url: post.author.avatarURL) { image in
@@ -25,42 +25,41 @@ struct PostRow: View {
                         Circle()
                             .fill(Color.gray.opacity(0.3))
                     }
-                    .frame(width: 28, height: 28)
+                    .frame(width: 24, height: 24)
                     .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
 
                 VStack(alignment: .leading, spacing: 0) {
                     Text(post.author.displayName ?? post.author.handle)
-                        .font(.caption)
-                        .fontWeight(.semibold)
+                        .font(.system(size: 11, weight: .semibold))
                         .lineLimit(1)
 
-                    HStack(spacing: 4) {
+                    HStack(spacing: 3) {
                         Text("@\(post.author.handle)")
-                            .font(.caption2)
-                            .foregroundColor(.secondary)
                             .lineLimit(1)
 
                         Text("·")
-                            .foregroundColor(.secondary)
 
                         Text(post.relativeTimestamp)
-                            .font(.caption2)
-                            .foregroundColor(.secondary)
                     }
+                    .font(.system(size: 9))
+                    .foregroundColor(.secondary)
                 }
 
                 Spacer()
             }
 
-            // Post text
+            // Post text - full content for single post display
             Text(post.text)
-                .font(.caption)
-                .lineLimit(2)
+                .font(.system(size: 12))
+                .lineLimit(8)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Spacer(minLength: 4)
 
             // Interactive engagement buttons
-            HStack(spacing: 12) {
+            HStack(spacing: 16) {
                 // Like button
                 Button(action: { Task { await toggleLike() } }) {
                     HStack(spacing: 2) {
@@ -94,8 +93,10 @@ struct PostRow: View {
                         Text(formatCount(post.replyCount))
                     }
                 }
+
+                Spacer()
             }
-            .font(.caption2)
+            .font(.system(size: 10))
             .foregroundColor(.secondary)
         }
         .padding(.vertical, 4)
