@@ -1,0 +1,18 @@
+[
+  {
+    "hash": "3d654d7360bad6a18d7b004b0c329beffb1f10ba",
+    "short_hash": "3d654d7",
+    "author": "=",
+    "date": "2026-02-04T22:00:58-05:00",
+    "message": "feat: add Xcode project with iOS companion and watchOS app\n\nProject structure:\n- BlueYourself/ - iOS companion app for OAuth\n- BlueYourselfWatch/ - watchOS app for feed browsing\n- Shared/ - shared models and services\n- Test targets for all modules\n\nUsing xcodegen for project generation with:\n- ATProtoKit dependency via SPM\n- watchOS 10+ / iOS 17+ targets\n- SwiftUI and WatchConnectivity\n\nInitial implementation includes:\n- OAuthManager stub for authentication\n- AuthSyncManager for iOS <-> watchOS token sync\n- FeedView, PostRow, PostDetailView, ProfileCardView\n- TimelineService with mock data\n- Post model with full postView structure\n- Initial test files following TDD approach\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 29
+  },
+  {
+    "hash": "d41a770ad94a144302b5ebf2e10ad6df38bd6235",
+    "short_hash": "d41a770",
+    "author": "=",
+    "date": "2026-02-04T21:56:16-05:00",
+    "message": "docs: add MVP design document\n\nComprehensive design document covering:\n- Project overview and branding (sky blue + white)\n- MVP features: auth, feed, interactions, profile cards\n- Technical architecture and project structure\n- API endpoints (timeline, likes, reposts, profiles)\n- UI specifications for watch screens\n- TDD methodology and git workflow\n- Implementation phases\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 1
+  }
+]
