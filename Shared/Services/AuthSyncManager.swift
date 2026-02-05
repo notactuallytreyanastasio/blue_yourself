@@ -74,6 +74,28 @@ final class AuthSyncManager: NSObject, ObservableObject {
             self.userDID = nil
         }
     }
+
+    /// Syncs a refreshed access token to the watch.
+    func syncRefreshedToken(accessToken: String) {
+        guard let session = session, session.isPaired, session.isWatchAppInstalled else {
+            return
+        }
+
+        let message: [String: Any] = [
+            "type": "tokenRefresh",
+            "accessToken": accessToken
+        ]
+
+        session.transferUserInfo(message)
+
+        if session.isReachable {
+            session.sendMessage(message, replyHandler: nil, errorHandler: nil)
+        }
+
+        DispatchQueue.main.async {
+            self.accessToken = accessToken
+        }
+    }
     #endif
 
     // MARK: - watchOS: Receive Auth from iOS
@@ -93,28 +115,43 @@ final class AuthSyncManager: NSObject, ObservableObject {
     }
 
     private func handleAuthMessage(_ message: [String: Any]) {
-        if message["type"] as? String == "signout" {
+        guard let type = message["type"] as? String else { return }
+
+        switch type {
+        case "signout":
             clearAuth()
-            return
-        }
 
-        guard message["type"] as? String == "auth",
-              let accessToken = message["accessToken"] as? String,
-              let refreshToken = message["refreshToken"] as? String,
-              let userDID = message["userDID"] as? String else {
-            return
-        }
+        case "auth":
+            guard let accessToken = message["accessToken"] as? String,
+                  let refreshToken = message["refreshToken"] as? String,
+                  let userDID = message["userDID"] as? String else {
+                return
+            }
 
-        // Store tokens
-        UserDefaults.standard.set(accessToken, forKey: "accessToken")
-        UserDefaults.standard.set(refreshToken, forKey: "refreshToken")
-        UserDefaults.standard.set(userDID, forKey: "userDID")
+            // Store tokens
+            UserDefaults.standard.set(accessToken, forKey: "accessToken")
+            UserDefaults.standard.set(refreshToken, forKey: "refreshToken")
+            UserDefaults.standard.set(userDID, forKey: "userDID")
 
-        DispatchQueue.main.async {
-            self.accessToken = accessToken
-            self.refreshToken = refreshToken
-            self.userDID = userDID
-            self.isAuthenticated = true
+            DispatchQueue.main.async {
+                self.accessToken = accessToken
+                self.refreshToken = refreshToken
+                self.userDID = userDID
+                self.isAuthenticated = true
+            }
+
+        case "tokenRefresh":
+            guard let accessToken = message["accessToken"] as? String else { return }
+
+            // Update access token only
+            UserDefaults.standard.set(accessToken, forKey: "accessToken")
+
+            DispatchQueue.main.async {
+                self.accessToken = accessToken
+            }
+
+        default:
+            break
         }
     }
 
