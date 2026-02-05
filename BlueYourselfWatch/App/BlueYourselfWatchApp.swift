@@ -4,12 +4,32 @@ import WatchConnectivity
 @main
 struct BlueYourselfWatchApp: App {
     @StateObject private var authSyncManager = AuthSyncManager.shared
+    @StateObject private var themeManager = ThemeManager.shared
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(authSyncManager)
+                .environmentObject(themeManager)
+                .preferredColorScheme(themeManager.isDarkMode ? .dark : .light)
         }
+    }
+}
+
+// MARK: - Theme Manager
+
+final class ThemeManager: ObservableObject {
+    static let shared = ThemeManager()
+
+    @Published var isDarkMode: Bool {
+        didSet {
+            UserDefaults.standard.set(isDarkMode, forKey: "isDarkMode")
+        }
+    }
+
+    private init() {
+        // Default to light mode (false), load saved preference
+        self.isDarkMode = UserDefaults.standard.object(forKey: "isDarkMode") as? Bool ?? false
     }
 }
 
@@ -154,7 +174,58 @@ private struct SessionResponse: Decodable {
 }
 #endif
 
+// MARK: - Settings View
+
+struct SettingsView: View {
+    @EnvironmentObject var themeManager: ThemeManager
+    @EnvironmentObject var authSyncManager: AuthSyncManager
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                Text("Settings")
+                    .font(.system(size: 14, weight: .semibold))
+
+                // Theme toggle
+                Toggle(isOn: $themeManager.isDarkMode) {
+                    HStack {
+                        Image(systemName: themeManager.isDarkMode ? "moon.fill" : "sun.max.fill")
+                            .font(.system(size: 14))
+                        Text("Dark Mode")
+                            .font(.system(size: 12))
+                    }
+                }
+                .toggleStyle(.switch)
+
+                Divider()
+
+                // Sign out button
+                Button(role: .destructive) {
+                    authSyncManager.clearAuth()
+                    dismiss()
+                } label: {
+                    HStack {
+                        Image(systemName: "rectangle.portrait.and.arrow.right")
+                            .font(.system(size: 12))
+                        Text("Sign Out")
+                            .font(.system(size: 12))
+                    }
+                }
+
+                Button("Done") {
+                    dismiss()
+                }
+                .font(.system(size: 11))
+                .foregroundColor(.secondary)
+            }
+            .padding()
+        }
+    }
+}
+
 #Preview {
     ContentView()
         .environmentObject(AuthSyncManager.shared)
+        .environmentObject(ThemeManager.shared)
 }

@@ -3,6 +3,7 @@ import SwiftUI
 /// Main feed view displaying the user's chronological following timeline.
 struct FeedView: View {
     @StateObject private var viewModel = FeedViewModel()
+    @State private var showingSettings = false
 
     var body: some View {
         NavigationStack {
@@ -23,6 +24,17 @@ struct FeedView: View {
                 }
             }
             .navigationTitle("Feed")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: { showingSettings = true }) {
+                        Image(systemName: "gearshape")
+                            .font(.system(size: 12))
+                    }
+                }
+            }
+            .sheet(isPresented: $showingSettings) {
+                SettingsView()
+            }
         }
         .task {
             await viewModel.loadFeed()
