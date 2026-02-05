@@ -1,2 +1,5 @@
 # Deciduous database (local)
 .deciduous/
+.env
+BlueYourself.xcodeproj/project.xcworkspace/xcuserdata/
+build/
