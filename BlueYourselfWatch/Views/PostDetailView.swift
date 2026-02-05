@@ -16,7 +16,7 @@ struct PostDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 8) {
                 // Author header
                 Button(action: { showingProfileCard = true }) {
                     authorHeader
@@ -25,7 +25,7 @@ struct PostDetailView: View {
 
                 // Full post text
                 Text(post.text)
-                    .font(.body)
+                    .font(.system(size: 12))
 
                 // Embedded content
                 if let embed = post.embed {
@@ -34,7 +34,7 @@ struct PostDetailView: View {
 
                 // Timestamp
                 Text(formattedTimestamp)
-                    .font(.caption)
+                    .font(.system(size: 9))
                     .foregroundColor(.secondary)
 
                 Divider()
@@ -45,7 +45,8 @@ struct PostDetailView: View {
                 // Action buttons
                 actionButtons
             }
-            .padding()
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
         }
         .navigationTitle("Post")
         .sheet(isPresented: $showingProfileCard) {
@@ -56,7 +57,7 @@ struct PostDetailView: View {
     // MARK: - Subviews
 
     private var authorHeader: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 6) {
             AsyncImage(url: post.author.avatarURL) { image in
                 image
                     .resizable()
@@ -65,16 +66,16 @@ struct PostDetailView: View {
                 Circle()
                     .fill(Color.gray.opacity(0.3))
             }
-            .frame(width: 40, height: 40)
+            .frame(width: 24, height: 24)
             .clipShape(Circle())
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 0) {
                 Text(post.author.displayName ?? post.author.handle)
-                    .font(.headline)
+                    .font(.system(size: 11, weight: .semibold))
                     .lineLimit(1)
 
                 Text("@\(post.author.handle)")
-                    .font(.caption)
+                    .font(.system(size: 9))
                     .foregroundColor(.secondary)
                     .lineLimit(1)
             }
@@ -96,18 +97,18 @@ struct PostDetailView: View {
                     Rectangle()
                         .fill(Color.gray.opacity(0.3))
                 }
-                .cornerRadius(8)
-                .frame(maxHeight: 120)
+                .cornerRadius(6)
+                .frame(maxHeight: 80)
 
                 if images.count > 1 {
                     Text("+\(images.count - 1) more")
-                        .font(.caption)
+                        .font(.system(size: 9))
                         .foregroundColor(.secondary)
                 }
             }
 
         case .external(let external):
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 2) {
                 if let thumb = external.thumbURL {
                     AsyncImage(url: thumb) { image in
                         image
@@ -117,34 +118,33 @@ struct PostDetailView: View {
                         Rectangle()
                             .fill(Color.gray.opacity(0.3))
                     }
-                    .frame(height: 60)
-                    .cornerRadius(6)
+                    .frame(height: 40)
+                    .cornerRadius(4)
                 }
 
                 Text(external.title)
-                    .font(.caption)
-                    .fontWeight(.medium)
+                    .font(.system(size: 10, weight: .medium))
                     .lineLimit(2)
             }
-            .padding(8)
+            .padding(6)
             .background(Color.gray.opacity(0.1))
-            .cornerRadius(8)
+            .cornerRadius(6)
 
         case .record(let record):
             if let value = record.value, let text = value.text {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 2) {
                     if let author = record.author {
                         Text("@\(author.handle)")
-                            .font(.caption)
+                            .font(.system(size: 9))
                             .foregroundColor(.secondary)
                     }
                     Text(text)
-                        .font(.caption)
+                        .font(.system(size: 10))
                         .lineLimit(3)
                 }
-                .padding(8)
+                .padding(6)
                 .background(Color.gray.opacity(0.1))
-                .cornerRadius(8)
+                .cornerRadius(6)
             }
 
         default:
@@ -153,16 +153,16 @@ struct PostDetailView: View {
     }
 
     private var engagementStats: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: 12) {
             statItem(count: post.likeCount, label: "likes")
             statItem(count: post.repostCount, label: "reposts")
             statItem(count: post.replyCount, label: "replies")
         }
-        .font(.caption)
+        .font(.system(size: 10))
     }
 
     private func statItem(count: Int, label: String) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 2) {
             Text("\(count)")
                 .fontWeight(.semibold)
             Text(label)
@@ -171,28 +171,28 @@ struct PostDetailView: View {
     }
 
     private var actionButtons: some View {
-        HStack(spacing: 20) {
+        HStack(spacing: 24) {
             Spacer()
 
             Button(action: toggleLike) {
-                VStack(spacing: 4) {
+                VStack(spacing: 2) {
                     Image(systemName: post.viewer?.liked == true ? "heart.fill" : "heart")
-                        .font(.title3)
+                        .font(.system(size: 16))
                         .foregroundColor(post.viewer?.liked == true ? .red : .primary)
                     Text("Like")
-                        .font(.caption2)
+                        .font(.system(size: 9))
                 }
             }
             .buttonStyle(.plain)
             .disabled(isLiking)
 
             Button(action: toggleRepost) {
-                VStack(spacing: 4) {
+                VStack(spacing: 2) {
                     Image(systemName: "arrow.2.squarepath")
-                        .font(.title3)
+                        .font(.system(size: 16))
                         .foregroundColor(post.viewer?.reposted == true ? .green : .primary)
                     Text("Repost")
-                        .font(.caption2)
+                        .font(.system(size: 9))
                 }
             }
             .buttonStyle(.plain)
@@ -200,7 +200,7 @@ struct PostDetailView: View {
 
             Spacer()
         }
-        .padding(.top, 8)
+        .padding(.top, 4)
     }
 
     // MARK: - Helpers
