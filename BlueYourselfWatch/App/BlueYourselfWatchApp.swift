@@ -62,29 +62,34 @@ struct UnauthenticatedView: View {
 struct DebugLoginView: View {
     @EnvironmentObject var authSyncManager: AuthSyncManager
     @Environment(\.dismiss) private var dismiss
-    @State private var handle = ""
-    @State private var appPassword = ""
+    @State private var handle = UserDefaults.standard.string(forKey: "debug_handle") ?? ""
+    @State private var appPassword = UserDefaults.standard.string(forKey: "debug_password") ?? ""
     @State private var isLoading = false
     @State private var errorMessage: String?
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: 10) {
                 Text("Debug Login")
-                    .font(.headline)
+                    .font(.system(size: 14, weight: .semibold))
 
                 TextField("Handle", text: $handle)
+                    .font(.system(size: 12))
                     .textContentType(.username)
 
                 SecureField("App Password", text: $appPassword)
+                    .font(.system(size: 12))
 
                 if let error = errorMessage {
                     Text(error)
-                        .font(.caption2)
+                        .font(.system(size: 10))
                         .foregroundColor(.red)
                 }
 
-                Button(isLoading ? "Signing in..." : "Sign In") {
+                Button(isLoading ? "..." : "Sign In") {
+                    // Save for next time
+                    UserDefaults.standard.set(handle, forKey: "debug_handle")
+                    UserDefaults.standard.set(appPassword, forKey: "debug_password")
                     Task { await debugSignIn() }
                 }
                 .disabled(handle.isEmpty || appPassword.isEmpty || isLoading)
@@ -92,9 +97,10 @@ struct DebugLoginView: View {
                 Button("Cancel") {
                     dismiss()
                 }
+                .font(.system(size: 11))
                 .foregroundColor(.secondary)
             }
-            .padding()
+            .padding(.horizontal, 8)
         }
     }
 
