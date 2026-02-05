@@ -46,12 +46,32 @@ final class OAuthManager: ObservableObject {
     // MARK: - Private
 
     private func loadStoredSession() {
-        // TODO: Load tokens from Keychain
-        // If valid tokens exist, set isAuthenticated = true
+        // Load tokens from Keychain
+        guard let accessToken = KeychainHelper.loadString(forKey: .accessToken),
+              let _ = KeychainHelper.loadString(forKey: .refreshToken),
+              let did = KeychainHelper.loadString(forKey: .userDID) else {
+            // No valid stored session
+            return
+        }
+
+        // Valid tokens exist - restore session
+        self.userDID = did
+        self.userHandle = KeychainHelper.loadString(forKey: .userHandle)
+        self.isAuthenticated = true
+
+        // Sync to watch in case it doesn't have the tokens
+        if let refreshToken = KeychainHelper.loadString(forKey: .refreshToken) {
+            authSyncManager.syncAuthToWatch(
+                accessToken: accessToken,
+                refreshToken: refreshToken,
+                userDID: did
+            )
+        }
     }
 
     private func clearStoredSession() {
-        // TODO: Clear tokens from Keychain
+        // Clear all tokens from Keychain
+        KeychainHelper.clearAll()
     }
 }
 

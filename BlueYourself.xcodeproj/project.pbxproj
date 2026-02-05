@@ -7,22 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2D6A81EA2C0923DFF37EE3A3 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFAC98C0262D39FA3548A14 /* KeychainHelper.swift */; };
 		3503D573EBFD9C2A0D1704E6 /* ATProtoKit in Frameworks */ = {isa = PBXBuildFile; productRef = F54DD890407C74E04890BE50 /* ATProtoKit */; };
 		419DF72303F21EE3491FB272 /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2F10F9D4A3FC6BBECF218F /* Post.swift */; };
 		6731E9A655A1F7F28C62DC7B /* PostModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FF930756A98DFB44A6A0BC /* PostModelTests.swift */; };
 		6CF63BDA0EAA418D7CB409BB /* BlueYourselfApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB35E3628316337101B84C75 /* BlueYourselfApp.swift */; };
 		70BE9E4DBEF1F5992E67FE4B /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2F10F9D4A3FC6BBECF218F /* Post.swift */; };
+		72CF6DC8C78ECA3DCECCB580 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFAC98C0262D39FA3548A14 /* KeychainHelper.swift */; };
 		7BC86E40E0C22B3C8790FD21 /* TimelineServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C643E7AAD1F2A527672736 /* TimelineServiceTests.swift */; };
 		853C856781814C2080C24F3C /* PostDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18BF4EC564EDB0078E46D0DD /* PostDetailView.swift */; };
 		9B89032D6CF362FE065EDD27 /* ProfileCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09429A000C865FCED1AE29FA /* ProfileCardView.swift */; };
 		9CA5CF2BDD2380D72C9D5F9B /* TimelineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C802B81CE59D887BCC4033E /* TimelineService.swift */; };
+		A8B09F851C3A2B43D59CF4D7 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFAC98C0262D39FA3548A14 /* KeychainHelper.swift */; };
 		AEBB64A4D3DB2F77B593A69C /* FeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2906EF26A98F699AE6485163 /* FeedView.swift */; };
 		C3F956A242A844B7C6392A12 /* AuthSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A47C68B5A5DBCE5695A812A /* AuthSyncManager.swift */; };
+		CC77A0ED34A19C2F4E0BC411 /* AuthSyncManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BED7EC91365C48C9197DBF24 /* AuthSyncManagerTests.swift */; };
 		D796DB0509C2181F664D5ED3 /* AuthSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A47C68B5A5DBCE5695A812A /* AuthSyncManager.swift */; };
 		DA7F3219D16D2A70261D1681 /* OAuthManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40C47AB46285DAE44ACF0328 /* OAuthManagerTests.swift */; };
 		EB8419367B64709E0B256704 /* ATProtoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 8CAF2E463A929EB80A515791 /* ATProtoKit */; };
 		EC1D3C464F616B6C22853E0B /* BlueYourselfWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE83F14E560F490C23BEF522 /* BlueYourselfWatchApp.swift */; };
 		EC30AE62202CA8617164E17D /* AuthSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A47C68B5A5DBCE5695A812A /* AuthSyncManager.swift */; };
+		EFD339F6CA34496D9C3733A5 /* KeychainHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E79C490F89913D65CA7AD894 /* KeychainHelperTests.swift */; };
 		EFE0E9CF6B2A2B825BC643F5 /* OAuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0286956338A63F36D80CE3 /* OAuthManager.swift */; };
 		F7C77CCDA2852BFD5E63D82D /* PostRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C25934307E76322C1B8FD8 /* PostRow.swift */; };
 		FECB3840008E567BBBCB6473 /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2F10F9D4A3FC6BBECF218F /* Post.swift */; };
@@ -69,6 +74,7 @@
 		2EFF66EDB1516D888F35F650 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		40C47AB46285DAE44ACF0328 /* OAuthManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManagerTests.swift; sourceTree = "<group>"; };
 		4B5E86CAF15C5D8FCFB8E650 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4CFAC98C0262D39FA3548A14 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		5C802B81CE59D887BCC4033E /* TimelineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineService.swift; sourceTree = "<group>"; };
 		5F0286956338A63F36D80CE3 /* OAuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManager.swift; sourceTree = "<group>"; };
 		65FF930756A98DFB44A6A0BC /* PostModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostModelTests.swift; sourceTree = "<group>"; };
@@ -77,9 +83,11 @@
 		8A47C68B5A5DBCE5695A812A /* AuthSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSyncManager.swift; sourceTree = "<group>"; };
 		AE75EAEACAC2771E2F437DB8 /* BlueYourself.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BlueYourself.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BE83F14E560F490C23BEF522 /* BlueYourselfWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlueYourselfWatchApp.swift; sourceTree = "<group>"; };
+		BED7EC91365C48C9197DBF24 /* AuthSyncManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSyncManagerTests.swift; sourceTree = "<group>"; };
 		C0BCB757A34D6804190AED5F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CE2F10F9D4A3FC6BBECF218F /* Post.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Post.swift; sourceTree = "<group>"; };
 		E2C25934307E76322C1B8FD8 /* PostRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostRow.swift; sourceTree = "<group>"; };
+		E79C490F89913D65CA7AD894 /* KeychainHelperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelperTests.swift; sourceTree = "<group>"; };
 		EB67BA49B56DF2F44A3464B8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F8C643E7AAD1F2A527672736 /* TimelineServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineServiceTests.swift; sourceTree = "<group>"; };
 		FB35E3628316337101B84C75 /* BlueYourselfApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlueYourselfApp.swift; sourceTree = "<group>"; };
@@ -109,6 +117,7 @@
 			isa = PBXGroup;
 			children = (
 				8A47C68B5A5DBCE5695A812A /* AuthSyncManager.swift */,
+				4CFAC98C0262D39FA3548A14 /* KeychainHelper.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -139,7 +148,9 @@
 		4105F4F1352814033E732431 /* SharedTests */ = {
 			isa = PBXGroup;
 			children = (
+				BED7EC91365C48C9197DBF24 /* AuthSyncManagerTests.swift */,
 				EB67BA49B56DF2F44A3464B8 /* Info.plist */,
+				E79C490F89913D65CA7AD894 /* KeychainHelperTests.swift */,
 				65FF930756A98DFB44A6A0BC /* PostModelTests.swift */,
 			);
 			path = SharedTests;
@@ -417,6 +428,7 @@
 				C3F956A242A844B7C6392A12 /* AuthSyncManager.swift in Sources */,
 				EC1D3C464F616B6C22853E0B /* BlueYourselfWatchApp.swift in Sources */,
 				AEBB64A4D3DB2F77B593A69C /* FeedView.swift in Sources */,
+				A8B09F851C3A2B43D59CF4D7 /* KeychainHelper.swift in Sources */,
 				70BE9E4DBEF1F5992E67FE4B /* Post.swift in Sources */,
 				853C856781814C2080C24F3C /* PostDetailView.swift in Sources */,
 				F7C77CCDA2852BFD5E63D82D /* PostRow.swift in Sources */,
@@ -431,6 +443,7 @@
 			files = (
 				D796DB0509C2181F664D5ED3 /* AuthSyncManager.swift in Sources */,
 				6CF63BDA0EAA418D7CB409BB /* BlueYourselfApp.swift in Sources */,
+				2D6A81EA2C0923DFF37EE3A3 /* KeychainHelper.swift in Sources */,
 				EFE0E9CF6B2A2B825BC643F5 /* OAuthManager.swift in Sources */,
 				FECB3840008E567BBBCB6473 /* Post.swift in Sources */,
 			);
@@ -449,6 +462,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				EC30AE62202CA8617164E17D /* AuthSyncManager.swift in Sources */,
+				CC77A0ED34A19C2F4E0BC411 /* AuthSyncManagerTests.swift in Sources */,
+				72CF6DC8C78ECA3DCECCB580 /* KeychainHelper.swift in Sources */,
+				EFD339F6CA34496D9C3733A5 /* KeychainHelperTests.swift in Sources */,
 				419DF72303F21EE3491FB272 /* Post.swift in Sources */,
 				6731E9A655A1F7F28C62DC7B /* PostModelTests.swift in Sources */,
 			);
