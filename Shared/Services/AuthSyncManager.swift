@@ -167,6 +167,23 @@ final class AuthSyncManager: NSObject, ObservableObject {
         self.userDID = userDID
         self.isAuthenticated = true
     }
+
+    #if DEBUG
+    /// Debug method to manually set auth for simulator testing
+    func debugSetAuth(accessToken: String, refreshToken: String, userDID: String) {
+        // Store tokens
+        UserDefaults.standard.set(accessToken, forKey: "accessToken")
+        UserDefaults.standard.set(refreshToken, forKey: "refreshToken")
+        UserDefaults.standard.set(userDID, forKey: "userDID")
+
+        DispatchQueue.main.async {
+            self.accessToken = accessToken
+            self.refreshToken = refreshToken
+            self.userDID = userDID
+            self.isAuthenticated = true
+        }
+    }
+    #endif
     #endif
 }
 

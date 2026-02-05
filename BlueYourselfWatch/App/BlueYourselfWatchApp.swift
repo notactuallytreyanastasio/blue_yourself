@@ -26,6 +26,9 @@ struct ContentView: View {
 }
 
 struct UnauthenticatedView: View {
+    @EnvironmentObject var authSyncManager: AuthSyncManager
+    @State private var showingDebugLogin = false
+
     var body: some View {
         VStack(spacing: 12) {
             Image(systemName: "iphone.and.arrow.forward")
@@ -39,10 +42,111 @@ struct UnauthenticatedView: View {
                 .font(.caption)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.secondary)
+
+            #if DEBUG
+            Button("Debug Sign In") {
+                showingDebugLogin = true
+            }
+            .font(.caption2)
+            .padding(.top, 8)
+            .sheet(isPresented: $showingDebugLogin) {
+                DebugLoginView()
+            }
+            #endif
         }
         .padding()
     }
 }
+
+#if DEBUG
+struct DebugLoginView: View {
+    @EnvironmentObject var authSyncManager: AuthSyncManager
+    @Environment(\.dismiss) private var dismiss
+    @State private var handle = ""
+    @State private var appPassword = ""
+    @State private var isLoading = false
+    @State private var errorMessage: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                Text("Debug Login")
+                    .font(.headline)
+
+                TextField("Handle", text: $handle)
+                    .textContentType(.username)
+
+                SecureField("App Password", text: $appPassword)
+
+                if let error = errorMessage {
+                    Text(error)
+                        .font(.caption2)
+                        .foregroundColor(.red)
+                }
+
+                Button(isLoading ? "Signing in..." : "Sign In") {
+                    Task { await debugSignIn() }
+                }
+                .disabled(handle.isEmpty || appPassword.isEmpty || isLoading)
+
+                Button("Cancel") {
+                    dismiss()
+                }
+                .foregroundColor(.secondary)
+            }
+            .padding()
+        }
+    }
+
+    private func debugSignIn() async {
+        isLoading = true
+        errorMessage = nil
+
+        do {
+            // Direct API call to get session
+            let result = try await createSession(handle: handle, appPassword: appPassword)
+
+            // Store in AuthSyncManager
+            authSyncManager.debugSetAuth(
+                accessToken: result.accessJwt,
+                refreshToken: result.refreshJwt,
+                userDID: result.did
+            )
+
+            dismiss()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+
+        isLoading = false
+    }
+
+    private func createSession(handle: String, appPassword: String) async throws -> SessionResponse {
+        let url = URL(string: "https://bsky.social/xrpc/com.atproto.server.createSession")!
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        let body = ["identifier": handle, "password": appPassword]
+        request.httpBody = try JSONEncoder().encode(body)
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+
+        guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
+            throw NSError(domain: "Auth", code: 401, userInfo: [NSLocalizedDescriptionKey: "Invalid credentials"])
+        }
+
+        return try JSONDecoder().decode(SessionResponse.self, from: data)
+    }
+}
+
+private struct SessionResponse: Decodable {
+    let did: String
+    let handle: String
+    let accessJwt: String
+    let refreshJwt: String
+}
+#endif
 
 #Preview {
     ContentView()
