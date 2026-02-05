@@ -9,7 +9,7 @@ struct FeedView: View {
             Group {
                 switch viewModel.state {
                 case .loading:
-                    ProgressView("Loading...")
+                    loadingSkeleton
 
                 case .loaded:
                     if viewModel.posts.isEmpty {
@@ -54,6 +54,15 @@ struct FeedView: View {
         .navigationDestination(for: Post.self) { post in
             PostDetailView(post: post)
         }
+    }
+
+    private var loadingSkeleton: some View {
+        List {
+            ForEach(0..<3, id: \.self) { _ in
+                SkeletonPostRow()
+            }
+        }
+        .listStyle(.carousel)
     }
 
     private var emptyState: some View {
@@ -231,6 +240,68 @@ final class FeedViewModel: ObservableObject {
     }
 }
 
-#Preview {
+// MARK: - Skeleton Loading
+
+struct SkeletonPostRow: View {
+    @State private var isAnimating = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            // Author row skeleton
+            HStack(spacing: 8) {
+                Circle()
+                    .fill(Color.gray.opacity(0.3))
+                    .frame(width: 28, height: 28)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(Color.gray.opacity(0.3))
+                        .frame(width: 80, height: 10)
+
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(Color.gray.opacity(0.2))
+                        .frame(width: 60, height: 8)
+                }
+
+                Spacer()
+            }
+
+            // Text skeleton
+            VStack(alignment: .leading, spacing: 4) {
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(Color.gray.opacity(0.25))
+                    .frame(height: 10)
+
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(Color.gray.opacity(0.2))
+                    .frame(width: 120, height: 10)
+            }
+
+            // Engagement skeleton
+            HStack(spacing: 16) {
+                ForEach(0..<3, id: \.self) { _ in
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(Color.gray.opacity(0.15))
+                        .frame(width: 24, height: 8)
+                }
+            }
+        }
+        .padding(.vertical, 4)
+        .opacity(isAnimating ? 0.6 : 1.0)
+        .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: isAnimating)
+        .onAppear { isAnimating = true }
+    }
+}
+
+#Preview("Feed") {
     FeedView()
+}
+
+#Preview("Skeleton") {
+    List {
+        SkeletonPostRow()
+        SkeletonPostRow()
+        SkeletonPostRow()
+    }
+    .listStyle(.carousel)
 }
