@@ -1,5 +1,6 @@
 import Foundation
 import AuthenticationServices
+import ATProtoKit
 
 /// Manages Bluesky OAuth authentication for the iOS companion app.
 /// Handles the OAuth flow and syncs tokens to the Apple Watch via WatchConnectivity.
@@ -10,6 +11,7 @@ final class OAuthManager: ObservableObject {
     @Published private(set) var userDID: String?
 
     private let authSyncManager = AuthSyncManager.shared
+    private var atProtoConfig: ATProtocolConfiguration?
 
     init() {
         loadStoredSession()
@@ -18,14 +20,57 @@ final class OAuthManager: ObservableObject {
     // MARK: - Public API
 
     /// Initiates the Bluesky OAuth sign-in flow.
+    /// Note: For MVP, this is a placeholder. Use signIn(handle:appPassword:) instead.
     /// - Throws: AuthError if authentication fails
     func signIn() async throws {
-        // TODO: Implement OAuth flow with ATProtoKit
-        // 1. Create OAuth session with ASWebAuthenticationSession
-        // 2. Exchange code for tokens
-        // 3. Store tokens in Keychain
-        // 4. Sync to watch via AuthSyncManager
+        // For MVP, we use app password authentication
+        // Full OAuth flow will be implemented later
         throw AuthError.notImplemented
+    }
+
+    /// Signs in with handle and app password.
+    /// - Parameters:
+    ///   - handle: User's Bluesky handle (e.g., "user.bsky.social")
+    ///   - appPassword: App-specific password from Bluesky settings
+    func signIn(handle: String, appPassword: String) async throws {
+        let config = ATProtocolConfiguration()
+        self.atProtoConfig = config
+
+        do {
+            // Authenticate with app password using ATProtoKit
+            try await config.authenticate(with: handle, password: appPassword)
+
+            // Get session info from keychain (ATProtoKit stores it there)
+            let accessToken = try await config.keychainProtocol.retrieveAccessToken()
+            let refreshToken = try await config.keychainProtocol.retrieveRefreshToken()
+
+            // Get user session from UserSessionRegistry (ATProtoKit registers it after auth)
+            if let userSession = await UserSessionRegistry.shared.getSession(for: config.instanceUUID) {
+                let did = userSession.sessionDID
+                let sessionHandle = userSession.handle
+
+                // Store in our Keychain (for our own persistence)
+                KeychainHelper.save(accessToken, forKey: .accessToken)
+                KeychainHelper.save(refreshToken, forKey: .refreshToken)
+                KeychainHelper.save(did, forKey: .userDID)
+                KeychainHelper.save(sessionHandle, forKey: .userHandle)
+
+                // Update state
+                self.userDID = did
+                self.userHandle = sessionHandle
+                self.isAuthenticated = true
+
+                // Sync to watch
+                authSyncManager.syncAuthToWatch(
+                    accessToken: accessToken,
+                    refreshToken: refreshToken,
+                    userDID: did
+                )
+            }
+
+        } catch {
+            throw AuthError.tokenExchangeFailed
+        }
     }
 
     /// Signs out the current user and clears all tokens.
@@ -35,23 +80,64 @@ final class OAuthManager: ObservableObject {
         isAuthenticated = false
         userHandle = nil
         userDID = nil
+        atProtoConfig = nil
     }
 
     /// Refreshes the access token if needed.
     func refreshTokenIfNeeded() async throws {
-        // TODO: Implement token refresh
-        throw AuthError.notImplemented
+        guard let config = atProtoConfig else {
+            throw AuthError.noRefreshToken
+        }
+
+        do {
+            try await config.ensureValidToken()
+
+            // Get updated tokens
+            let accessToken = try await config.keychainProtocol.retrieveAccessToken()
+
+            // Update our stored token
+            KeychainHelper.save(accessToken, forKey: .accessToken)
+
+            // Sync new access token to watch
+            authSyncManager.syncRefreshedToken(accessToken: accessToken)
+
+        } catch {
+            throw AuthError.refreshFailed
+        }
     }
 
     // MARK: - Private
 
     private func loadStoredSession() {
-        // TODO: Load tokens from Keychain
-        // If valid tokens exist, set isAuthenticated = true
+        // Load tokens from Keychain
+        guard let accessToken = KeychainHelper.loadString(forKey: .accessToken),
+              let _ = KeychainHelper.loadString(forKey: .refreshToken),
+              let did = KeychainHelper.loadString(forKey: .userDID) else {
+            // No valid stored session
+            return
+        }
+
+        // Valid tokens exist - restore session
+        self.userDID = did
+        self.userHandle = KeychainHelper.loadString(forKey: .userHandle)
+        self.isAuthenticated = true
+
+        // Create ATProtoKit config for future API calls
+        self.atProtoConfig = ATProtocolConfiguration()
+
+        // Sync to watch in case it doesn't have the tokens
+        if let refreshToken = KeychainHelper.loadString(forKey: .refreshToken) {
+            authSyncManager.syncAuthToWatch(
+                accessToken: accessToken,
+                refreshToken: refreshToken,
+                userDID: did
+            )
+        }
     }
 
     private func clearStoredSession() {
-        // TODO: Clear tokens from Keychain
+        // Clear all tokens from Keychain
+        KeychainHelper.clearAll()
     }
 }
 
@@ -62,6 +148,9 @@ enum AuthError: LocalizedError {
     case invalidResponse
     case tokenExchangeFailed
     case userCancelled
+    case noRefreshToken
+    case refreshFailed
+    case networkError
 
     var errorDescription: String? {
         switch self {
@@ -70,9 +159,15 @@ enum AuthError: LocalizedError {
         case .invalidResponse:
             return "Invalid response from Bluesky"
         case .tokenExchangeFailed:
-            return "Failed to exchange authorization code for tokens"
+            return "Failed to authenticate with Bluesky"
         case .userCancelled:
             return "Sign in was cancelled"
+        case .noRefreshToken:
+            return "No refresh token available"
+        case .refreshFailed:
+            return "Failed to refresh access token"
+        case .networkError:
+            return "Network error occurred"
         }
     }
 }
