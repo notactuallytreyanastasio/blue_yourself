@@ -154,12 +154,13 @@ actor TimelineService {
                 EmbedImage(
                     thumb: img.thumb,
                     fullsize: img.fullsize,
-                    alt: img.alt
+                    alt: img.alt,
+                    aspectRatio: nil
                 )
             }
             return .images(images)
         case .external(let externalView):
-            return .external(ExternalEmbed(
+            return .external(EmbedExternal(
                 uri: externalView.external.uri,
                 title: externalView.external.title,
                 description: externalView.external.description,

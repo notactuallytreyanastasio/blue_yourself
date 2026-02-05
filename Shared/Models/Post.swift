@@ -9,11 +9,11 @@ struct Post: Identifiable, Hashable, Codable {
     let text: String
     let createdAt: Date
     let indexedAt: Date
-    let likeCount: Int
-    let replyCount: Int
-    let repostCount: Int
-    let quoteCount: Int
-    let viewer: ViewerState?
+    var likeCount: Int
+    var replyCount: Int
+    var repostCount: Int
+    var quoteCount: Int
+    var viewer: ViewerState?
     let embed: Embed?
 
     var id: String { uri }
@@ -57,8 +57,8 @@ struct Author: Hashable, Codable {
 
 /// Viewer-specific state for a post (whether current user liked/reposted).
 struct ViewerState: Hashable, Codable {
-    let like: String?  // URI of like record if liked
-    let repost: String?  // URI of repost record if reposted
+    var like: String?  // URI of like record if liked
+    var repost: String?  // URI of repost record if reposted
 
     var liked: Bool { like != nil }
     var reposted: Bool { repost != nil }
