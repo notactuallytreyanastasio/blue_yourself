@@ -1,0 +1,130 @@
+[
+  {
+    "hash": "a69728221ff8984c3f0250042e228860b298474b",
+    "short_hash": "a697282",
+    "author": "--replace-all",
+    "date": "2026-02-04T23:53:00-05:00",
+    "message": "feat: add BY intersecting logo app icon\n\nSky blue (#87CEEB) background with white \"BY\" letters\nintersecting in YSL-style arrangement.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 4
+  },
+  {
+    "hash": "d1124bbbcc38199e8f9833739125e48319ec30f2",
+    "short_hash": "d1124bb",
+    "author": "--replace-all",
+    "date": "2026-02-04T23:51:54-05:00",
+    "message": "feat(feed): add smart error handling with auto-retry\n\n- Add FeedError enum with specific error types (auth, network, server)\n- Show contextual icons for different error states\n- Auto-retry with exponential backoff (1s, 2s, 4s) up to 3 times\n- Display retry count to user\n- Hide retry button for auth errors (need to sign in on iPhone)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 1
+  },
+  {
+    "hash": "379e55e066b3cf057787edd5a65b3e7c0cc94616",
+    "short_hash": "379e55e",
+    "author": "--replace-all",
+    "date": "2026-02-04T23:49:33-05:00",
+    "message": "fix: correct watchOS bundle ID to use parent app prefix\n\nWatchKit 2.0 requires the watch app bundle ID to be prefixed by the\nparent iOS app bundle ID followed by a dot.\n\n- Changed com.blueyourself.watchkitapp → com.blueyourself.app.watchkitapp\n- Changed com.blueyourself.watchkitapp.tests → com.blueyourself.app.watchkitapp.tests\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 1
+  },
+  {
+    "hash": "9f27386a87636e477f5916c719cf9d294e512d61",
+    "short_hash": "9f27386",
+    "author": "=",
+    "date": "2026-02-04T23:48:32-05:00",
+    "message": "feat: complete first build MVP - interactions, profile cards, sign-in UI\n\n- Wire up PostDetailView like/repost buttons to InteractionService\n- Add avatar tap gesture in PostRow to show ProfileCardView sheet\n- Replace OAuth placeholder with handle + app password sign-in form\n- Add optimistic UI updates with error rollback and haptic feedback\n\nCompletes Phase 3c (Profile Cards) and Phase 4 (Post Detail).\nBoth iOS and watchOS apps build successfully with all tests passing.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 5
+  },
+  {
+    "hash": "53c5e84f12db2dfee54c401d704c492c940dca56",
+    "short_hash": "53c5e84",
+    "author": "=",
+    "date": "2026-02-04T23:06:13-05:00",
+    "message": "fix: correct EmbedImage and EmbedExternal usage, make Post mutable\n\n- Fix EmbedImage initializer to include aspectRatio parameter\n- Fix typo: ExternalEmbed -> EmbedExternal\n- Make Post.likeCount, replyCount, repostCount, quoteCount mutable for optimistic UI\n- Make ViewerState.like and .repost mutable for interaction updates\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 2
+  },
+  {
+    "hash": "88997770d7285d4cd8173054e4992ae3cdc2c01c",
+    "short_hash": "8899777",
+    "author": "=",
+    "date": "2026-02-04T22:34:59-05:00",
+    "message": "Merge branch 'feature/interactions' - Phase 3b Interactions complete",
+    "files_changed": 0
+  },
+  {
+    "hash": "0d89e983300a37924e58a5af57ed1f021061f220",
+    "short_hash": "0d89e98",
+    "author": "=",
+    "date": "2026-02-04T22:34:49-05:00",
+    "message": "feat(interactions): add like and repost functionality\n\n- Add docs/design/INTERACTIONS.md with API documentation\n- Implement InteractionService for like/unlike/repost/unrepost\n- Update PostRow with interactive like and repost buttons\n- Add optimistic UI updates with haptic feedback\n- Update FeedView to use bindings for post mutations\n- Add PostRowReadOnly variant for non-interactive contexts\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 4
+  },
+  {
+    "hash": "2f13f97b942e93dd15cf2c7a36116820cc645973",
+    "short_hash": "2f13f97",
+    "author": "=",
+    "date": "2026-02-04T22:32:09-05:00",
+    "message": "Merge branch 'feature/timeline-feed' - Phase 3 Feed Display complete",
+    "files_changed": 0
+  },
+  {
+    "hash": "f87469a85463905927d3dbc7423fe219a9b04d2a",
+    "short_hash": "f87469a",
+    "author": "=",
+    "date": "2026-02-04T22:31:53-05:00",
+    "message": "feat(feed): implement TimelineService with Bluesky API\n\n- Add docs/design/FEED.md with comprehensive feed feature documentation\n- Implement TimelineService with direct Bluesky API calls\n- Use tokens from AuthSyncManager (synced from iOS via WatchConnectivity)\n- Add response mapping from Bluesky API to Post model\n- Support pagination with cursor\n- Add caching with 5-minute TTL\n- Handle error cases: auth, rate limiting, server errors\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 2
+  },
+  {
+    "hash": "0a2f2cbd87c9574ae56adbadb8458ad103a86180",
+    "short_hash": "0a2f2cb",
+    "author": "=",
+    "date": "2026-02-04T22:26:45-05:00",
+    "message": "Merge branch 'feature/oauth-auth' - Phase 2 OAuth authentication complete",
+    "files_changed": 0
+  },
+  {
+    "hash": "7219e0f3a07dab3197c3e9f1cdd661c3545161ab",
+    "short_hash": "7219e0f",
+    "author": "=",
+    "date": "2026-02-04T22:26:32-05:00",
+    "message": "feat(auth): implement OAuth flow with ATProtoKit\n\n- Add signIn(handle:appPassword:) method using ATProtoKit authentication\n- Integrate with UserSessionRegistry for session retrieval after auth\n- Implement token refresh with ensureValidToken()\n- Add syncRefreshedToken() to AuthSyncManager for watch sync\n- Enhance watchOS handleAuthMessage() for tokenRefresh support\n- Add AuthError cases for refresh failures\n\nAll 27 tests passing (8 OAuth + 10 Keychain + 6 AuthSync + 11 Model)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 2
+  },
+  {
+    "hash": "8ce5f8bb27b4ddb82fdc065a20ed182a72f9e3db",
+    "short_hash": "8ce5f8b",
+    "author": "=",
+    "date": "2026-02-04T22:18:16-05:00",
+    "message": "feat: implement KeychainHelper and OAuth session persistence\n\nTDD implementation:\n- KeychainHelper for secure token storage (save, load, delete, clearAll)\n- OAuthManager.loadStoredSession() restores auth from Keychain\n- OAuthManager.clearStoredSession() clears Keychain on sign out\n- Syncs restored tokens to watch via AuthSyncManager\n\nTests added:\n- KeychainHelperTests (10 tests)\n- AuthSyncManagerTests (6 tests)\n- Expanded OAuthManagerTests (8 tests)\n\nTotal: 27 tests passing\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 7
+  },
+  {
+    "hash": "a2f2277c2ef4a0d0048c679c185473336499ab32",
+    "short_hash": "a2f2277",
+    "author": "=",
+    "date": "2026-02-04T22:07:03-05:00",
+    "message": "Merge branch 'setup/initial-project' - Phase 1 Complete\n\n## Summary\n- Xcode project with iOS companion + watchOS app\n- ATProtoKit 0.32.5 integrated via SPM\n- Full project structure per MVP.md spec\n- 16 tests passing (TDD foundation)\n- 44 deciduous nodes tracking all decisions\n\n## Files Added\n- docs/design/MVP.md - Master design document\n- BlueYourself/ - iOS companion app\n- BlueYourselfWatch/ - watchOS app\n- Shared/ - Shared models and services\n- *Tests/ - Test targets\n\n## Next: Phase 2 (feature/oauth-auth)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 0
+  },
+  {
+    "hash": "7d1436fe45521b79eeb3d74a4cf2dc564f2af1e1",
+    "short_hash": "7d1436f",
+    "author": "=",
+    "date": "2026-02-04T22:06:39-05:00",
+    "message": "chore: log test execution outcomes in deciduous\n\n43 nodes, 53 edges now tracking:\n- OAuthManagerTests: 5 tests passed\n- PostModelTests: 11 tests passed\n- watchOS simulator not installed (observation)\n\nTDD infrastructure verified working.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 1
+  },
+  {
+    "hash": "3d654d7360bad6a18d7b004b0c329beffb1f10ba",
+    "short_hash": "3d654d7",
+    "author": "=",
+    "date": "2026-02-04T22:00:58-05:00",
+    "message": "feat: add Xcode project with iOS companion and watchOS app\n\nProject structure:\n- BlueYourself/ - iOS companion app for OAuth\n- BlueYourselfWatch/ - watchOS app for feed browsing\n- Shared/ - shared models and services\n- Test targets for all modules\n\nUsing xcodegen for project generation with:\n- ATProtoKit dependency via SPM\n- watchOS 10+ / iOS 17+ targets\n- SwiftUI and WatchConnectivity\n\nInitial implementation includes:\n- OAuthManager stub for authentication\n- AuthSyncManager for iOS <-> watchOS token sync\n- FeedView, PostRow, PostDetailView, ProfileCardView\n- TimelineService with mock data\n- Post model with full postView structure\n- Initial test files following TDD approach\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 29
+  },
+  {
+    "hash": "d41a770ad94a144302b5ebf2e10ad6df38bd6235",
+    "short_hash": "d41a770",
+    "author": "=",
+    "date": "2026-02-04T21:56:16-05:00",
+    "message": "docs: add MVP design document\n\nComprehensive design document covering:\n- Project overview and branding (sky blue + white)\n- MVP features: auth, feed, interactions, profile cards\n- Technical architecture and project structure\n- API endpoints (timeline, likes, reposts, profiles)\n- UI specifications for watch screens\n- TDD methodology and git workflow\n- Implementation phases\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+    "files_changed": 1
+  }
+]
