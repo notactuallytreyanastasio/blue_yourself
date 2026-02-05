@@ -18,8 +18,8 @@ struct FeedView: View {
                         feedList
                     }
 
-                case .error(let message):
-                    errorState(message: message)
+                case .error(let error):
+                    errorState(error: error)
                 }
             }
             .navigationTitle("Feed")
@@ -73,23 +73,27 @@ struct FeedView: View {
         .padding()
     }
 
-    private func errorState(message: String) -> some View {
+    private func errorState(error: FeedViewModel.FeedError) -> some View {
         VStack(spacing: 12) {
-            Image(systemName: "exclamationmark.triangle")
+            Image(systemName: error.icon)
                 .font(.largeTitle)
                 .foregroundColor(.orange)
 
-            Text("Something went wrong")
+            Text(error.errorDescription ?? "Error")
                 .font(.headline)
-
-            Text(message)
-                .font(.caption)
                 .multilineTextAlignment(.center)
-                .foregroundColor(.secondary)
 
-            Button("Try Again") {
-                Task {
-                    await viewModel.loadFeed()
+            if viewModel.retryCount > 0 {
+                Text("Retried \(viewModel.retryCount)x")
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
+            }
+
+            if error.canRetry {
+                Button("Try Again") {
+                    Task {
+                        await viewModel.loadFeed()
+                    }
                 }
             }
         }
@@ -101,28 +105,102 @@ struct FeedView: View {
 
 @MainActor
 final class FeedViewModel: ObservableObject {
-    enum State {
+    enum State: Equatable {
         case loading
         case loaded
-        case error(String)
+        case error(FeedError)
+    }
+
+    enum FeedError: Equatable, LocalizedError {
+        case notAuthenticated
+        case network
+        case serverError(Int)
+        case unknown(String)
+
+        var errorDescription: String? {
+            switch self {
+            case .notAuthenticated:
+                return "Sign in on iPhone"
+            case .network:
+                return "No connection"
+            case .serverError(let code):
+                return "Server error (\(code))"
+            case .unknown(let message):
+                return message
+            }
+        }
+
+        var icon: String {
+            switch self {
+            case .notAuthenticated:
+                return "iphone.and.arrow.forward"
+            case .network:
+                return "wifi.slash"
+            case .serverError:
+                return "exclamationmark.icloud"
+            case .unknown:
+                return "exclamationmark.triangle"
+            }
+        }
+
+        var canRetry: Bool {
+            switch self {
+            case .notAuthenticated:
+                return false
+            default:
+                return true
+            }
+        }
     }
 
     @Published private(set) var state: State = .loading
     @Published var posts: [Post] = []
     @Published private(set) var hasMore = true
+    @Published private(set) var retryCount = 0
 
     private var cursor: String?
+    private let maxRetries = 3
 
     func loadFeed() async {
         state = .loading
+        retryCount = 0
+        await performLoad()
+    }
+
+    private func performLoad() async {
         do {
             let result = try await TimelineService.shared.getTimeline(cursor: nil)
             posts = result.posts
             cursor = result.cursor
             hasMore = result.cursor != nil
             state = .loaded
+            retryCount = 0
+        } catch let error as TimelineError {
+            let feedError = mapError(error)
+            if feedError.canRetry && retryCount < maxRetries {
+                retryCount += 1
+                // Exponential backoff: 1s, 2s, 4s
+                let delay = UInt64(pow(2.0, Double(retryCount - 1))) * 1_000_000_000
+                try? await Task.sleep(nanoseconds: delay)
+                await performLoad()
+            } else {
+                state = .error(feedError)
+            }
         } catch {
-            state = .error(error.localizedDescription)
+            state = .error(.unknown(error.localizedDescription))
+        }
+    }
+
+    private func mapError(_ error: TimelineError) -> FeedError {
+        switch error {
+        case .notAuthenticated, .unauthorized:
+            return .notAuthenticated
+        case .invalidURL, .invalidResponse:
+            return .network
+        case .rateLimited:
+            return .serverError(429)
+        case .serverError(let code):
+            return .serverError(code)
         }
     }
 
