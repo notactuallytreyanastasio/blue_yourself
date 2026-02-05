@@ -1,7 +1,7 @@
 import Foundation
 
 /// Fetches the user's timeline feed from Bluesky.
-/// Uses ATProtoKit under the hood (to be implemented).
+/// Uses direct API calls with tokens synced from iOS via WatchConnectivity.
 actor TimelineService {
     static let shared = TimelineService()
 
@@ -9,6 +9,7 @@ actor TimelineService {
     private var cachedPosts: [Post] = []
     private var cacheTimestamp: Date?
     private let cacheMaxAge: TimeInterval = 300 // 5 minutes
+    private let baseURL = "https://bsky.social"
 
     struct TimelineResult {
         let posts: [Post]
@@ -20,25 +21,75 @@ actor TimelineService {
     /// - Returns: TimelineResult with posts and optional cursor for next page.
     func getTimeline(cursor: String?) async throws -> TimelineResult {
         // Return cached posts if available and not fetching next page
-        if cursor == nil, let cached = cachedPosts, !cached.isEmpty,
+        if cursor == nil, !cachedPosts.isEmpty,
            let timestamp = cacheTimestamp, Date().timeIntervalSince(timestamp) < cacheMaxAge {
-            return TimelineResult(posts: cached, cursor: "has_more") // TODO: store actual cursor
+            return TimelineResult(posts: cachedPosts, cursor: "has_more")
         }
 
-        // TODO: Implement actual API call using ATProtoKit
-        // For now, return mock data
-        try await Task.sleep(nanoseconds: 500_000_000) // Simulate network delay
+        // Get access token from AuthSyncManager
+        let authManager = AuthSyncManager.shared
+        guard authManager.isAuthenticated,
+              let accessToken = authManager.accessToken else {
+            throw TimelineError.notAuthenticated
+        }
 
-        let mockPosts = generateMockPosts(count: pageSize, offset: cursor != nil ? 20 : 0)
+        // Build request URL
+        var urlComponents = URLComponents(string: "\(baseURL)/xrpc/app.bsky.feed.getTimeline")!
+        var queryItems: [URLQueryItem] = [
+            URLQueryItem(name: "limit", value: "\(pageSize)")
+        ]
+        if let cursor = cursor {
+            queryItems.append(URLQueryItem(name: "cursor", value: cursor))
+        }
+        urlComponents.queryItems = queryItems
 
+        guard let url = urlComponents.url else {
+            throw TimelineError.invalidURL
+        }
+
+        // Create request
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+
+        // Make request
+        let (data, response) = try await URLSession.shared.data(for: request)
+
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw TimelineError.invalidResponse
+        }
+
+        switch httpResponse.statusCode {
+        case 200:
+            break
+        case 401:
+            throw TimelineError.unauthorized
+        case 429:
+            throw TimelineError.rateLimited
+        default:
+            throw TimelineError.serverError(httpResponse.statusCode)
+        }
+
+        // Decode response
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let timelineResponse = try decoder.decode(TimelineResponse.self, from: data)
+
+        // Map to our Post model
+        let posts = timelineResponse.feed.compactMap { feedItem -> Post? in
+            mapFeedViewPost(feedItem)
+        }
+
+        // Update cache for first page
         if cursor == nil {
-            cachedPosts = mockPosts
+            cachedPosts = posts
             cacheTimestamp = Date()
         }
 
         return TimelineResult(
-            posts: mockPosts,
-            cursor: mockPosts.count >= pageSize ? "next_cursor" : nil
+            posts: posts,
+            cursor: timelineResponse.cursor
         )
     }
 
@@ -48,47 +99,220 @@ actor TimelineService {
         cacheTimestamp = nil
     }
 
-    // MARK: - Mock Data (to be replaced with real API)
+    // MARK: - Response Mapping
 
-    private func generateMockPosts(count: Int, offset: Int) -> [Post] {
-        (0..<count).map { index in
-            let i = offset + index
-            return Post(
-                uri: "at://did:plc:mock\(i)/app.bsky.feed.post/post\(i)",
-                cid: "bafyreimock\(i)",
-                author: Author(
-                    did: "did:plc:mock\(i % 5)",
-                    handle: ["alice.bsky.social", "bob.bsky.social", "carol.bsky.social", "dave.bsky.social", "eve.bsky.social"][i % 5],
-                    displayName: ["Alice", "Bob", "Carol", "Dave", "Eve"][i % 5],
-                    avatar: nil,
-                    description: "Mock user \(i % 5)",
-                    followersCount: 100 + i * 10,
-                    followsCount: 50 + i * 5,
-                    postsCount: 25 + i * 2
-                ),
-                text: mockTexts[i % mockTexts.count],
-                createdAt: Date().addingTimeInterval(-Double(i * 3600)),
-                indexedAt: Date().addingTimeInterval(-Double(i * 3600)),
-                likeCount: Int.random(in: 0...100),
-                replyCount: Int.random(in: 0...20),
-                repostCount: Int.random(in: 0...30),
-                quoteCount: Int.random(in: 0...5),
-                viewer: ViewerState(like: nil, repost: nil),
-                embed: nil
-            )
+    private func mapFeedViewPost(_ feedItem: FeedViewPost) -> Post? {
+        let postView = feedItem.post
+
+        // Extract text from record
+        let text = postView.record.text ?? ""
+
+        // Map author
+        let author = Author(
+            did: postView.author.did,
+            handle: postView.author.handle,
+            displayName: postView.author.displayName,
+            avatar: postView.author.avatar,
+            description: nil,
+            followersCount: nil,
+            followsCount: nil,
+            postsCount: nil
+        )
+
+        // Map viewer state
+        let viewer = ViewerState(
+            like: postView.viewer?.like,
+            repost: postView.viewer?.repost
+        )
+
+        // Map embed (images only for now)
+        var embed: Embed? = nil
+        if let embedData = postView.embed {
+            embed = mapEmbed(embedData)
         }
+
+        return Post(
+            uri: postView.uri,
+            cid: postView.cid,
+            author: author,
+            text: text,
+            createdAt: postView.record.createdAt ?? postView.indexedAt,
+            indexedAt: postView.indexedAt,
+            likeCount: postView.likeCount ?? 0,
+            replyCount: postView.replyCount ?? 0,
+            repostCount: postView.repostCount ?? 0,
+            quoteCount: postView.quoteCount ?? 0,
+            viewer: viewer,
+            embed: embed
+        )
     }
 
-    private let mockTexts = [
-        "Just got my Apple Watch! Can't wait to try blue_yourself on it.",
-        "The weather is beautiful today. Perfect for a walk.",
-        "Working on a new project. Exciting times ahead!",
-        "Just finished reading a great book. Highly recommend it.",
-        "Coffee and code - the perfect combination.",
-        "Anyone else excited about the new SwiftUI features?",
-        "Debugging is like being a detective in a crime movie where you're also the murderer.",
-        "Sometimes the best code is the code you don't write.",
-        "Learning something new every day. That's the goal.",
-        "Happy Friday everyone! What are your weekend plans?"
-    ]
+    private func mapEmbed(_ embedData: EmbedView) -> Embed? {
+        switch embedData {
+        case .images(let imagesView):
+            let images = imagesView.images.map { img in
+                EmbedImage(
+                    thumb: img.thumb,
+                    fullsize: img.fullsize,
+                    alt: img.alt
+                )
+            }
+            return .images(images)
+        case .external(let externalView):
+            return .external(ExternalEmbed(
+                uri: externalView.external.uri,
+                title: externalView.external.title,
+                description: externalView.external.description,
+                thumb: externalView.external.thumb
+            ))
+        case .unknown:
+            return nil
+        }
+    }
+}
+
+// MARK: - Errors
+
+enum TimelineError: LocalizedError {
+    case notAuthenticated
+    case invalidURL
+    case invalidResponse
+    case unauthorized
+    case rateLimited
+    case serverError(Int)
+
+    var errorDescription: String? {
+        switch self {
+        case .notAuthenticated:
+            return "Please sign in on your iPhone"
+        case .invalidURL:
+            return "Invalid request URL"
+        case .invalidResponse:
+            return "Invalid server response"
+        case .unauthorized:
+            return "Session expired. Please sign in again on your iPhone"
+        case .rateLimited:
+            return "Too many requests. Please try again later"
+        case .serverError(let code):
+            return "Server error (\(code))"
+        }
+    }
+}
+
+// MARK: - API Response Types
+
+private struct TimelineResponse: Decodable {
+    let cursor: String?
+    let feed: [FeedViewPost]
+}
+
+private struct FeedViewPost: Decodable {
+    let post: PostView
+    let reply: ReplyRef?
+    let reason: RepostReason?
+}
+
+private struct PostView: Decodable {
+    let uri: String
+    let cid: String
+    let author: AuthorView
+    let record: PostRecord
+    let embed: EmbedView?
+    let replyCount: Int?
+    let repostCount: Int?
+    let likeCount: Int?
+    let quoteCount: Int?
+    let indexedAt: Date
+    let viewer: ViewerStateView?
+}
+
+private struct AuthorView: Decodable {
+    let did: String
+    let handle: String
+    let displayName: String?
+    let avatar: String?
+}
+
+private struct PostRecord: Decodable {
+    let text: String?
+    let createdAt: Date?
+
+    enum CodingKeys: String, CodingKey {
+        case text
+        case createdAt
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.text = try container.decodeIfPresent(String.self, forKey: .text)
+
+        // Handle flexible date format
+        if let dateString = try container.decodeIfPresent(String.self, forKey: .createdAt) {
+            let formatter = ISO8601DateFormatter()
+            formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            self.createdAt = formatter.date(from: dateString) ?? Date()
+        } else {
+            self.createdAt = nil
+        }
+    }
+}
+
+private struct ViewerStateView: Decodable {
+    let like: String?
+    let repost: String?
+}
+
+private struct ReplyRef: Decodable {
+    let root: PostView?
+    let parent: PostView?
+}
+
+private struct RepostReason: Decodable {
+    let by: AuthorView
+    let indexedAt: Date
+}
+
+private enum EmbedView: Decodable {
+    case images(ImagesView)
+    case external(ExternalView)
+    case unknown
+
+    enum CodingKeys: String, CodingKey {
+        case type = "$type"
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let type = try container.decodeIfPresent(String.self, forKey: .type)
+
+        switch type {
+        case "app.bsky.embed.images#view":
+            self = .images(try ImagesView(from: decoder))
+        case "app.bsky.embed.external#view":
+            self = .external(try ExternalView(from: decoder))
+        default:
+            self = .unknown
+        }
+    }
+}
+
+private struct ImagesView: Decodable {
+    let images: [ImageView]
+}
+
+private struct ImageView: Decodable {
+    let thumb: String
+    let fullsize: String
+    let alt: String
+}
+
+private struct ExternalView: Decodable {
+    let external: ExternalData
+}
+
+private struct ExternalData: Decodable {
+    let uri: String
+    let title: String
+    let description: String
+    let thumb: String?
 }
