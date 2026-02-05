@@ -15,6 +15,7 @@
 		70BE9E4DBEF1F5992E67FE4B /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2F10F9D4A3FC6BBECF218F /* Post.swift */; };
 		72CF6DC8C78ECA3DCECCB580 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFAC98C0262D39FA3548A14 /* KeychainHelper.swift */; };
 		7BC86E40E0C22B3C8790FD21 /* TimelineServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C643E7AAD1F2A527672736 /* TimelineServiceTests.swift */; };
+		7F96BB53281E7A08764638AB /* InteractionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65B96F8C669C2810F0441554 /* InteractionService.swift */; };
 		853C856781814C2080C24F3C /* PostDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18BF4EC564EDB0078E46D0DD /* PostDetailView.swift */; };
 		9B89032D6CF362FE065EDD27 /* ProfileCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09429A000C865FCED1AE29FA /* ProfileCardView.swift */; };
 		9CA5CF2BDD2380D72C9D5F9B /* TimelineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C802B81CE59D887BCC4033E /* TimelineService.swift */; };
@@ -77,6 +78,7 @@
 		4CFAC98C0262D39FA3548A14 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		5C802B81CE59D887BCC4033E /* TimelineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineService.swift; sourceTree = "<group>"; };
 		5F0286956338A63F36D80CE3 /* OAuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManager.swift; sourceTree = "<group>"; };
+		65B96F8C669C2810F0441554 /* InteractionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractionService.swift; sourceTree = "<group>"; };
 		65FF930756A98DFB44A6A0BC /* PostModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostModelTests.swift; sourceTree = "<group>"; };
 		72B29F8AF0184DEBCDC12ABB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7A846F590CFB6609B65BC304 /* SharedTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SharedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -125,6 +127,7 @@
 		20016624273C5EAAD4DB12CF /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				65B96F8C669C2810F0441554 /* InteractionService.swift */,
 				5C802B81CE59D887BCC4033E /* TimelineService.swift */,
 			);
 			path = Services;
@@ -428,6 +431,7 @@
 				C3F956A242A844B7C6392A12 /* AuthSyncManager.swift in Sources */,
 				EC1D3C464F616B6C22853E0B /* BlueYourselfWatchApp.swift in Sources */,
 				AEBB64A4D3DB2F77B593A69C /* FeedView.swift in Sources */,
+				7F96BB53281E7A08764638AB /* InteractionService.swift in Sources */,
 				A8B09F851C3A2B43D59CF4D7 /* KeychainHelper.swift in Sources */,
 				70BE9E4DBEF1F5992E67FE4B /* Post.swift in Sources */,
 				853C856781814C2080C24F3C /* PostDetailView.swift in Sources */,

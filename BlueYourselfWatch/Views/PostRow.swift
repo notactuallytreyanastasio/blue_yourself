@@ -9,22 +9,26 @@ struct PostRow: View {
     @Binding var post: Post
     @State private var isLiking = false
     @State private var isReposting = false
+    @State private var showingProfileCard = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             // Author row
             HStack(spacing: 8) {
                 // Avatar (tap for profile card)
-                AsyncImage(url: post.author.avatarURL) { image in
-                    image
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                } placeholder: {
-                    Circle()
-                        .fill(Color.gray.opacity(0.3))
+                Button(action: { showingProfileCard = true }) {
+                    AsyncImage(url: post.author.avatarURL) { image in
+                        image
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                    } placeholder: {
+                        Circle()
+                            .fill(Color.gray.opacity(0.3))
+                    }
+                    .frame(width: 28, height: 28)
+                    .clipShape(Circle())
                 }
-                .frame(width: 28, height: 28)
-                .clipShape(Circle())
+                .buttonStyle(.plain)
 
                 VStack(alignment: .leading, spacing: 0) {
                     Text(post.author.displayName ?? post.author.handle)
@@ -95,6 +99,9 @@ struct PostRow: View {
             .foregroundColor(.secondary)
         }
         .padding(.vertical, 4)
+        .sheet(isPresented: $showingProfileCard) {
+            ProfileCardView(author: post.author)
+        }
     }
 
     // MARK: - Interactions

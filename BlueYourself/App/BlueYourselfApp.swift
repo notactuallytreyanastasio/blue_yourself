@@ -61,55 +61,94 @@ struct AuthenticatedView: View {
 
 struct SignInView: View {
     @EnvironmentObject var authManager: OAuthManager
+    @State private var handle = ""
+    @State private var appPassword = ""
     @State private var isSigningIn = false
     @State private var errorMessage: String?
 
     var body: some View {
-        VStack(spacing: 30) {
-            Spacer()
+        ScrollView {
+            VStack(spacing: 24) {
+                Spacer(minLength: 40)
 
-            Image(systemName: "cloud.fill")
-                .font(.system(size: 80))
-                .foregroundColor(Color(red: 0.53, green: 0.81, blue: 0.92)) // Sky blue
+                Image(systemName: "cloud.fill")
+                    .font(.system(size: 60))
+                    .foregroundColor(Color(red: 0.53, green: 0.81, blue: 0.92)) // Sky blue
 
-            Text("blue_yourself")
-                .font(.largeTitle)
-                .fontWeight(.bold)
+                Text("blue_yourself")
+                    .font(.largeTitle)
+                    .fontWeight(.bold)
 
-            Text("Bluesky for Apple Watch")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
+                Text("Bluesky for Apple Watch")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
 
-            Spacer()
-
-            if let error = errorMessage {
-                Text(error)
-                    .foregroundColor(.red)
-                    .font(.caption)
-            }
-
-            Button(action: signIn) {
-                HStack {
-                    if isSigningIn {
-                        ProgressView()
-                            .progressViewStyle(CircularProgressViewStyle(tint: .white))
-                    } else {
-                        Image(systemName: "person.fill")
+                VStack(spacing: 16) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Handle")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                        TextField("user.bsky.social", text: $handle)
+                            .textContentType(.username)
+                            .autocapitalization(.none)
+                            .autocorrectionDisabled()
+                            .padding()
+                            .background(Color(.secondarySystemBackground))
+                            .cornerRadius(10)
                     }
-                    Text(isSigningIn ? "Signing in..." : "Sign in with Bluesky")
-                }
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color(red: 0.53, green: 0.81, blue: 0.92))
-                .foregroundColor(.white)
-                .cornerRadius(12)
-            }
-            .disabled(isSigningIn)
-            .padding(.horizontal)
 
-            Spacer()
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("App Password")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                        SecureField("xxxx-xxxx-xxxx-xxxx", text: $appPassword)
+                            .textContentType(.password)
+                            .padding()
+                            .background(Color(.secondarySystemBackground))
+                            .cornerRadius(10)
+                    }
+
+                    Text("Create an app password at bsky.app/settings/app-passwords")
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .padding(.horizontal)
+
+                if let error = errorMessage {
+                    Text(error)
+                        .foregroundColor(.red)
+                        .font(.caption)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal)
+                }
+
+                Button(action: signIn) {
+                    HStack {
+                        if isSigningIn {
+                            ProgressView()
+                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                        } else {
+                            Image(systemName: "person.fill")
+                        }
+                        Text(isSigningIn ? "Signing in..." : "Sign In")
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(canSignIn ? Color(red: 0.53, green: 0.81, blue: 0.92) : Color.gray)
+                    .foregroundColor(.white)
+                    .cornerRadius(12)
+                }
+                .disabled(!canSignIn || isSigningIn)
+                .padding(.horizontal)
+
+                Spacer(minLength: 40)
+            }
         }
-        .padding()
+    }
+
+    private var canSignIn: Bool {
+        !handle.isEmpty && !appPassword.isEmpty
     }
 
     private func signIn() {
@@ -118,7 +157,7 @@ struct SignInView: View {
 
         Task {
             do {
-                try await authManager.signIn()
+                try await authManager.signIn(handle: handle, appPassword: appPassword)
             } catch {
                 errorMessage = error.localizedDescription
             }

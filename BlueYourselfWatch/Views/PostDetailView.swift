@@ -1,9 +1,18 @@
 import SwiftUI
+#if os(watchOS)
+import WatchKit
+#endif
 
 /// Displays the full content of a post with engagement options.
 struct PostDetailView: View {
-    let post: Post
+    @State private var post: Post
     @State private var showingProfileCard = false
+    @State private var isLiking = false
+    @State private var isReposting = false
+
+    init(post: Post) {
+        self._post = State(initialValue: post)
+    }
 
     var body: some View {
         ScrollView {
@@ -175,6 +184,7 @@ struct PostDetailView: View {
                 }
             }
             .buttonStyle(.plain)
+            .disabled(isLiking)
 
             Button(action: toggleRepost) {
                 VStack(spacing: 4) {
@@ -186,6 +196,7 @@ struct PostDetailView: View {
                 }
             }
             .buttonStyle(.plain)
+            .disabled(isReposting)
 
             Spacer()
         }
@@ -203,15 +214,101 @@ struct PostDetailView: View {
     // MARK: - Actions
 
     private func toggleLike() {
+        let wasLiked = post.viewer?.liked ?? false
+        let previousLikeURI = post.viewer?.like
+
+        // Optimistic update
+        isLiking = true
+        if wasLiked {
+            post.viewer?.like = nil
+            post.likeCount = max(0, post.likeCount - 1)
+        } else {
+            post.viewer?.like = "pending"
+            post.likeCount += 1
+        }
+
         Task {
-            // TODO: Implement like/unlike via InteractionService
+            do {
+                if wasLiked, let likeURI = previousLikeURI {
+                    try await InteractionService.shared.unlikePost(likeURI: likeURI)
+                    post.viewer?.like = nil
+                } else {
+                    let likeURI = try await InteractionService.shared.likePost(
+                        uri: post.uri,
+                        cid: post.cid
+                    )
+                    post.viewer?.like = likeURI
+                }
+                playSuccessHaptic()
+            } catch {
+                // Revert on failure
+                if wasLiked {
+                    post.viewer?.like = previousLikeURI
+                    post.likeCount += 1
+                } else {
+                    post.viewer?.like = nil
+                    post.likeCount = max(0, post.likeCount - 1)
+                }
+                playFailureHaptic()
+            }
+            isLiking = false
         }
     }
 
     private func toggleRepost() {
-        Task {
-            // TODO: Implement repost/unrepost via InteractionService
+        let wasReposted = post.viewer?.reposted ?? false
+        let previousRepostURI = post.viewer?.repost
+
+        // Optimistic update
+        isReposting = true
+        if wasReposted {
+            post.viewer?.repost = nil
+            post.repostCount = max(0, post.repostCount - 1)
+        } else {
+            post.viewer?.repost = "pending"
+            post.repostCount += 1
         }
+
+        Task {
+            do {
+                if wasReposted, let repostURI = previousRepostURI {
+                    try await InteractionService.shared.unrepostPost(repostURI: repostURI)
+                    post.viewer?.repost = nil
+                } else {
+                    let repostURI = try await InteractionService.shared.repostPost(
+                        uri: post.uri,
+                        cid: post.cid
+                    )
+                    post.viewer?.repost = repostURI
+                }
+                playSuccessHaptic()
+            } catch {
+                // Revert on failure
+                if wasReposted {
+                    post.viewer?.repost = previousRepostURI
+                    post.repostCount += 1
+                } else {
+                    post.viewer?.repost = nil
+                    post.repostCount = max(0, post.repostCount - 1)
+                }
+                playFailureHaptic()
+            }
+            isReposting = false
+        }
+    }
+
+    // MARK: - Haptics
+
+    private func playSuccessHaptic() {
+        #if os(watchOS)
+        WKInterfaceDevice.current().play(.success)
+        #endif
+    }
+
+    private func playFailureHaptic() {
+        #if os(watchOS)
+        WKInterfaceDevice.current().play(.failure)
+        #endif
     }
 }
 
