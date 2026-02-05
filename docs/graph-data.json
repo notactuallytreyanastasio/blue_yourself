@@ -439,6 +439,39 @@
       "created_at": "2026-02-04T22:03:18.870536-05:00",
       "updated_at": "2026-02-04T22:03:18.870536-05:00",
       "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95}"
+    },
+    {
+      "id": 41,
+      "change_id": "4da5e7d2-976d-48f3-ab5d-ca1702b6104c",
+      "node_type": "outcome",
+      "title": "iOS OAuthManagerTests: 5 tests passed - initial state, sign out, sign in throws notImplemented",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:05:41.166820-05:00",
+      "updated_at": "2026-02-04T22:05:41.166820-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95}"
+    },
+    {
+      "id": 42,
+      "change_id": "312b5872-3d50-4e57-8460-826683d6a918",
+      "node_type": "outcome",
+      "title": "SharedTests PostModelTests: 11 tests passed - Post, Author, ViewerState, EmbedImage, relativeTimestamp",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:06:12.153465-05:00",
+      "updated_at": "2026-02-04T22:06:12.153465-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":95}"
+    },
+    {
+      "id": 43,
+      "change_id": "8c92a77e-c7fa-41a9-aaba-fecf7d3cfcfc",
+      "node_type": "observation",
+      "title": "watchOS simulator not installed - watchOS tests skipped, require manual Xcode > Settings > Components installation",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-02-04T22:06:28.253686-05:00",
+      "updated_at": "2026-02-04T22:06:28.253686-05:00",
+      "metadata_json": "{\"branch\":\"setup/initial-project\",\"confidence\":80}"
     }
   ],
   "edges": [
@@ -991,6 +1024,39 @@
       "weight": 1.0,
       "rationale": "Chosen option",
       "created_at": "2026-02-04T22:03:34.056810-05:00"
+    },
+    {
+      "id": 51,
+      "from_node_id": 30,
+      "to_node_id": 41,
+      "from_change_id": "79ab93a8-812c-4264-b473-65a1891fe9a1",
+      "to_change_id": "4da5e7d2-976d-48f3-ab5d-ca1702b6104c",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "TDD tests passing",
+      "created_at": "2026-02-04T22:05:42.602628-05:00"
+    },
+    {
+      "id": 52,
+      "from_node_id": 30,
+      "to_node_id": 42,
+      "from_change_id": "79ab93a8-812c-4264-b473-65a1891fe9a1",
+      "to_change_id": "312b5872-3d50-4e57-8460-826683d6a918",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Shared model tests passing",
+      "created_at": "2026-02-04T22:06:13.519479-05:00"
+    },
+    {
+      "id": 53,
+      "from_node_id": 30,
+      "to_node_id": 43,
+      "from_change_id": "79ab93a8-812c-4264-b473-65a1891fe9a1",
+      "to_change_id": "8c92a77e-c7fa-41a9-aaba-fecf7d3cfcfc",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Test environment limitation",
+      "created_at": "2026-02-04T22:06:29.013334-05:00"
     }
   ]
 }
